@@ -5,7 +5,7 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Foundation from 'react-native-vector-icons/Foundation';
 import { useNavigation } from '@react-navigation/native';
 
-const LoginScreen = () => {
+const SignUpScreen = () => {
 
     const navigation = useNavigation();
     const GoLogin = () => {
@@ -22,7 +22,7 @@ const LoginScreen = () => {
         </View>
 
         <View>
-            <Text style ={styles.signInText}>new account</Text>
+            <Text style ={styles.newAccTxt}>new account</Text>
         </View>
 
         <View style = {styles.InputContainer}>
@@ -59,7 +59,7 @@ const LoginScreen = () => {
   )
 }
 
-export default LoginScreen
+export default SignUpScreen
 
 const styles = StyleSheet.create({
     text:{
@@ -73,13 +73,12 @@ const styles = StyleSheet.create({
     container:{
         flex:1,
     },
-    signInText:{
+    newAccTxt:{
         color:'white',
         textAlign:'center',
         fontSize:20,
-        marginTop:10,
         fontWeight:'400',
-        marginBottom:60
+        marginBottom:75
     },
     ImageBackground:{
         resizeMode:'cover',

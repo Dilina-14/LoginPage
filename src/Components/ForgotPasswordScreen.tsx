@@ -4,7 +4,7 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import Entypo from 'react-native-vector-icons/Entypo';
 import { useNavigation } from '@react-navigation/native';
 
-const LoginScreen = () => {
+const ForgotPasswordScreen = () => {
 
     const navigation = useNavigation();
     const GoLogin = () => {
@@ -51,13 +51,13 @@ const LoginScreen = () => {
   )
 }
 
-export default LoginScreen
+export default ForgotPasswordScreen
 
 const styles = StyleSheet.create({
     text:{
         color:'white',
         textAlign:'center',
-        fontSize:70,
+        fontSize:50,
         fontWeight:'500',
         marginTop:130,
         marginBottom:100,

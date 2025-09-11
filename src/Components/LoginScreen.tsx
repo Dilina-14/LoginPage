@@ -1,10 +1,12 @@
 import { StyleSheet, Text, View,TextInput,ImageBackground,TouchableOpacity } from 'react-native'
-import React from 'react'
+import React, {useRef} from 'react'
 import Icon from 'react-native-vector-icons/FontAwesome';
 import Entypo from 'react-native-vector-icons/Entypo';
 import { useNavigation } from '@react-navigation/native';
 
 const LoginScreen = () => {
+
+    const passwordRef = useRef<TextInput>(null);
 
     const navigation = useNavigation();
     const handleRegister = () => {
@@ -12,7 +14,7 @@ const LoginScreen = () => {
     }
 
     const GoHome = () => {
-        navigation.navigate("Home" as never);
+        navigation.navigate("HomeDrawer" as never);
     }
 
     const ForgotPassword = () => {
@@ -34,12 +36,12 @@ const LoginScreen = () => {
 
         <View style = {styles.InputContainer}>
             <Icon name="user" size={24} color="grey" style = {styles.icon}/>
-            <TextInput placeholder = "Username..." style = {styles.InputText} />
+            <TextInput placeholder = "Username..." style = {styles.InputText} onSubmitEditing={() => passwordRef.current.focus()}/>
         </View>
 
          <View style = {styles.InputContainer}>
             <Icon name="lock" size={24} color="grey" style = {styles.icon}/>
-            <TextInput placeholder = "Password..." style = {styles.InputText} />
+            <TextInput placeholder = "Password..." style = {styles.InputText} secureTextEntry = {true} multiline = {false} ref={passwordRef}/>
         </View>
         <TouchableOpacity onPress = {ForgotPassword} style = {styles.ForgotPassword}>
             <Text style = {styles.forgotText}>
@@ -62,10 +64,6 @@ const LoginScreen = () => {
         </View>
         
         </ImageBackground>
-        
-        
-       
-      
     </View>
     
   )
@@ -106,10 +104,13 @@ const styles = StyleSheet.create({
         marginHorizontal:40,
         marginVertical:20,
         alignItems:'center',
-        height:50
+        height:50,
+        overflow:"hidden",
+        
         
     },
     InputText:{
+        flex:1,
         padding:15,
         fontSize:18,
     },
@@ -124,7 +125,7 @@ const styles = StyleSheet.create({
     },
     forgotText:{
         color:'white',
-        fontSize:16,
+        fontSize:18,
         fontWeight:'500'
     },
     loginButton:{
